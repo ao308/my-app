@@ -20,7 +20,7 @@ from .forms import (
 from datetime import datetime, date, time
 
 class IndexView(TemplateView):
-    template_name = 'app/index.html'
+    template_name = 'app/portfolio.html'
 
 class HomeView(TemplateView):
     template_name = 'app/home.html'

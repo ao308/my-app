@@ -1,9 +1,9 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.shortcuts import redirect
+from app import views
 
 urlpatterns = [
-    path('', lambda request: redirect('app:home')),
+    path('', views.IndexView.as_view(), name='portfolio'),
     path('fitnessproject/', include('app.urls')),
     path('admin/', admin.site.urls),
 ]
