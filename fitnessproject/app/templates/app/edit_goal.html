@@ -6,8 +6,16 @@
 <form method="post">
   {% csrf_token %}
   <div class="mb-3">
-    <label>目標*</label>  
+    <label>目標*</label>
     {{ form.title|add_class:"form-control" }}
+
+    {% if form.title.errors %}
+      <div class="text-danger small mt-2">
+        {% for error in form.title.errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 
   <div class="mb-3">
@@ -35,6 +43,14 @@
     </div>
   </div>
 
+  {% if form.non_field_errors %}
+    <div class="text-danger small mt-2 mb-3">
+      {% for error in form.non_field_errors %}
+        <div>{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <div class="mb-3 form-check">
     {{ form.show_on_home|add_class:"form-check-input" }}
     <label for="{{ form.show_on_home.id_for_label }}" class="form-check-label">
@@ -50,16 +66,6 @@
     <a href="{% url 'app:goal_list' %}" class="text-decoration-underline text-muted">キャンセル</a>
   </div>
 </form>
-
-<!-- ⭐ 共通モーダル呼び出し削除ボタン -->
-<div class="text-center mt-4">
-  <button class="btn btn-danger px-4"
-          data-bs-toggle="modal"
-          data-bs-target="#deleteModal"
-          data-delete-url="{% url 'app:delete_goal' goal.id %}">
-    削除
-  </button>
-</div>
 
 {% endblock %}
 

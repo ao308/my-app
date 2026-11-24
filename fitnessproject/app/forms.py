@@ -19,19 +19,21 @@ class RegistForm(forms.ModelForm):
         widget=forms.TextInput()
     )
     email = forms.EmailField(
-        required=False,
-        label='メールアドレス',
-        widget=forms.EmailInput()
+    required=False,
+    label='メールアドレス',
+    widget=forms.EmailInput(attrs={"autocomplete": "off"})
     )
+
     password = forms.CharField(
-        required=False,
-        label='パスワード',
-        widget=forms.PasswordInput()
+    required=False,
+    label='パスワード',
+    widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
     )
+
     password2 = forms.CharField(
-        required=False,
-        label='パスワード再入力',
-        widget=forms.PasswordInput()
+    required=False,
+    label='パスワード再入力',
+    widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
     )
 
     class Meta:
@@ -149,6 +151,10 @@ class GoalForm(forms.ModelForm):
     class Meta:
         model = Goal
         fields = ["title", "description", "due_date", "no_deadline", "show_on_home"]
+        labels = {
+            "no_deadline": "無期限",
+            "show_on_home": "ホーム画面に表示する",
+        }
         widgets = {
             "no_deadline": forms.CheckboxInput(attrs={"class": "form-check-input"}),
             "show_on_home": forms.CheckboxInput(attrs={"class": "form-check-input"}),
@@ -243,6 +249,11 @@ class ExerciseScheduleForm(forms.ModelForm):
         return cleaned_data
 
 class ExerciseRecordForm(forms.ModelForm):
+    rating = forms.IntegerField(
+        required=False,
+        widget=forms.HiddenInput()
+    )
+    
     date = forms.DateField(
         required=False,
         widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),

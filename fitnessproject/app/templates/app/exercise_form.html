@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load form_tags %}
 
@@ -9,6 +10,9 @@
   <div class="mb-3">
     <label class="form-label">運動名*</label>
     {{ form.exercise|add_class:"form-control" }}
+    {% for error in form.exercise.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
 
   <!-- お気に入りから選ぶ -->
@@ -21,7 +25,7 @@
           <button type="button"
                   class="btn btn-outline-secondary btn-sm"
                   onclick="
-                    document.getElementById('id_exercise').value = '{{ fav.exercise }}';
+                    document.getElementById('id_exercise').value = '{{ fav.exercise|escapejs }}';
                     document.getElementById('id_memo').value = '{{ fav.memo_template|escapejs }}';
                   ">
             {{ fav.exercise }}
@@ -40,10 +44,12 @@
   <div class="mb-3">
     <label class="form-label">メモ</label>
     {{ form.memo|add_class:"form-control" }}
+    {% for error in form.memo.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
 
   <script>
-    // メモ欄に id を付ける（確実に動く）
     document.addEventListener("DOMContentLoaded", () => {
       const memoField = document.querySelector("textarea[name='memo']");
       if (memoField) memoField.id = "id_memo";
@@ -54,19 +60,33 @@
   <div class="mb-3">
     <label class="form-label">日付*</label>
     {{ form.date|add_class:"form-control" }}
+    {% for error in form.date.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
 
   <!-- 開始時間 -->
   <div class="mb-3">
     <label class="form-label">開始時間*</label>
     {{ form.start_time|add_class:"form-select" }}
+    {% for error in form.start_time.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
 
   <!-- 終了時間 -->
   <div class="mb-3">
     <label class="form-label">終了時間*</label>
     {{ form.end_time|add_class:"form-select" }}
+    {% for error in form.end_time.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
+
+  <!-- フォーム全体のエラー（時刻の前後関係など） -->
+  {% for error in form.non_field_errors %}
+    <div class="text-danger small mb-3">{{ error }}</div>
+  {% endfor %}
 
   <!-- ホーム表示 -->
   <div class="mb-3 form-check">
@@ -74,6 +94,9 @@
     <label for="{{ form.show_on_home.id_for_label }}" class="form-check-label">
       {{ form.show_on_home.label }}
     </label>
+    {% for error in form.show_on_home.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
   </div>
 
   <!-- 登録ボタン -->
