@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import TemplateView, CreateView, FormView, View
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
@@ -126,7 +126,7 @@ class MypageView(LoginRequiredMixin, TemplateView):
             if email_form.is_valid():
                 email_form.save()
                 messages.success(request, "メールアドレスを変更しました。")
-                return redirect("/mypage/?section=email")
+                return redirect(f"{reverse('app:mypage')}?section=email")
 
         elif "password_submit" in request.POST:
             email_form = EmailChangeForm()
@@ -136,7 +136,7 @@ class MypageView(LoginRequiredMixin, TemplateView):
                 user = password_form.save()
                 update_session_auth_hash(request, user)
                 messages.success(request, "パスワードを変更しました。")
-                return redirect("/mypage/?section=password")
+                return redirect(f"{reverse('app:mypage')}?section=password")
 
         return render(request, self.template_name, {
             "email_form": email_form,
