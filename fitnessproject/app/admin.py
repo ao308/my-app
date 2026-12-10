@@ -1,9 +1,9 @@
 from django.contrib import admin
-from .models import Goal, ExerciseSchedule, ExerciseRecord
-from django.contrib import admin
+from .models import Goal, ExerciseSchedule, ExerciseRecord, Favorite
 from .models import User
 
 admin.site.register(User)
+admin.site.register(Favorite)
 
 @admin.register(Goal)
 class GoalAdmin(admin.ModelAdmin):
